@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/por-onde-comecar",
     "/busca",
     "/sobre",
+    "/leituras",
     ...categories.map((c) => `/categoria/${c.id}`),
     ...collections.map((c) => `/colecao/${c.id}`),
     ...seriesList.map((s) => `/serie/${s.id}`),

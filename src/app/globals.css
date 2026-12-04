@@ -367,3 +367,92 @@ html[data-intro="play"] .nf-intro {
     var(--color-surface);
   background-size: 200% 100%;
 }
+
+/* ═════════════════════ Estante (Leituras) ═════════════════════ */
+.nf-book {
+  perspective: 1200px;
+}
+
+.nf-book__body {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  transform-style: preserve-3d;
+  transform: rotateY(-16deg) rotateX(2deg);
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.nf-book:hover .nf-book__body,
+.nf-book:focus-within .nf-book__body {
+  transform: rotateY(-2deg) translateY(-8px) scale(1.03);
+}
+
+.nf-book__cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow:
+    inset 4px 0 6px -2px rgb(0 0 0 / 0.45),
+    0 30px 40px -22px rgb(0 0 0 / 0.9);
+}
+
+/* Lombada */
+.nf-book__spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 100%;
+  transform-origin: left center;
+  transform: rotateY(-90deg);
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.25));
+  border-radius: 2px 0 0 2px;
+}
+
+/* Páginas */
+.nf-book__pages {
+  position: absolute;
+  top: 3px;
+  right: 0;
+  width: 18px;
+  height: calc(100% - 6px);
+  transform-origin: right center;
+  transform: rotateY(90deg);
+  background: repeating-linear-gradient(90deg, #f2ece2 0 2px, #d9d0c3 2px 3px);
+}
+
+.nf-book__shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.16) 50%, transparent 60%);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  transition: background-position 0.9s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.nf-book:hover .nf-book__shine {
+  background-position: -20% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nf-float {
+    animation: nf-float 7s ease-in-out infinite;
+  }
+}
+
+@keyframes nf-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-book__body {
+    transition: none;
+  }
+}

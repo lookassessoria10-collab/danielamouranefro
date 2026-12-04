@@ -104,6 +104,15 @@ O vídeo aparece automaticamente na categoria, na busca, nas coleções e nas su
 
 ---
 
+## Estante (Leituras)
+
+A aba **Leituras** (`/leituras`) lista sugestões de leitura em ordem alfabética de autor, com busca, filtro de séries e índice de A a Z.
+
+- Os livros ficam em `src/data/books.ts`. Para incluir um, copie uma linha e troque `id`, `title` e `author`.
+- Capa: salve a imagem em `public/livros/<id>.jpg` (cerca de 400 px de largura) e marque `capa: true`. Sem capa, o site desenha uma no estilo do Nefroflix.
+- Séries: `serie: "Sherlock Holmes", volume: 1` para um volume; `colecao: true` para indicar a série inteira como um item só (com a capa do primeiro volume).
+- As capas atuais são das edições brasileiras à venda, redimensionadas para a web.
+
 ## Identidade visual
 
 - **Tokens** centralizados em `src/app/globals.css` (`@theme`): grafite quente `#171311`, superfícies

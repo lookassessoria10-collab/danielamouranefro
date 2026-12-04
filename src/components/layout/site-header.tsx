@@ -16,7 +16,7 @@ export function useHomeHref() {
   return profile ? `/${profile}` : "/";
 }
 
-export function isActivePath(pathname: string, key: "home" | "explore" | "discover" | "list" | "search") {
+export function isActivePath(pathname: string, key: "home" | "explore" | "discover" | "list" | "search" | "books") {
   switch (key) {
     case "home":
       return isProfileId(pathname.slice(1));
@@ -26,6 +26,8 @@ export function isActivePath(pathname: string, key: "home" | "explore" | "discov
       return pathname.startsWith("/por-onde-comecar");
     case "list":
       return pathname.startsWith("/minha-lista");
+    case "books":
+      return pathname.startsWith("/leituras");
     case "search":
       return pathname.startsWith("/busca");
   }
@@ -47,6 +49,7 @@ export function SiteHeader() {
     { href: home, label: "Início", key: "home" as const },
     { href: "/explorar", label: "Explorar", key: "explore" as const },
     { href: "/por-onde-comecar", label: "Por onde começar", key: "discover" as const },
+    { href: "/leituras", label: "Leituras", key: "books" as const },
     { href: "/minha-lista", label: "Minha lista", key: "list" as const },
   ];
 

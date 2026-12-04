@@ -59,6 +59,7 @@ export function SiteFooter() {
 
         <FooterColumn title="Nefroflix">
           <FooterLink href="/sobre">Sobre a Dra. Daniela</FooterLink>
+          <FooterLink href="/leituras">Leituras</FooterLink>
           <FooterLink href="/serie/cafezinho-com-a-nefro">Cafezinho com a Nefro</FooterLink>
           <FooterLink href="/perfis">Trocar perfil</FooterLink>
         </FooterColumn>
